@@ -1,0 +1,39 @@
+openapi: 3.0.0
+info:
+  title: Example API
+  version: '0.0.1'
+servers:
+  - description: Production
+    url: 'https://sensorbucket.nl/api'
+  - description: Localhost
+    url: 'http://localhost:3000/api'
+paths: 
+  /devices:
+    get:
+      operationId: ListDevices
+      summary: List devices
+      description: |
+        Fetch a list of devices.
+      tags: ["Core"]
+      parameters:
+        - in: query
+          name: cursor
+          description: The cursor for the current page
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  actualData:
+                    type: object
+                  links:
+                    type: object
+                    properties:
+                      next:
+                        type: string

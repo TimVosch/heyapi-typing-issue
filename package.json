@@ -1,0 +1,19 @@
+{
+  "name": "heyapi-repro",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "gen": "openapi-ts -i ./api.yaml -o src/lib/api -c @hey-api/client-fetch"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@hey-api/client-fetch": "^0.13.1",
+    "@hey-api/openapi-ts": "^0.86.11"
+  }
+}
